@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KittyCat</title>
+<style>
+:root{
+--bg:#fff7f7;
+--pink:#ff4fa3;
+--hot:#ff267e;
+--cream:#fff1dc;
+--text:#1a1a1a;
+--yellow:#ffd84d;
+--shadow:0 20px 60px rgba(255,79,163,.25);
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:Arial,Helvetica,sans-serif;
+background:var(--bg);
+overflow-x:hidden;
+color:var(--text);
+cursor:none;
+}
+
+::selection{
+background:var(--hot);
+color:white;
+}
+
+.cursor{
+width:24px;
+height:24px;
+border:2px solid var(--hot);
+border-radius:50%;
+position:fixed;
+pointer-events:none;
+z-index:9999;
+transform:translate(-50%,-50%);
+transition:transform .08s ease;
+mix-blend-mode:multiply;
+}
+
+.cursor::after{
+content:"";
+position:absolute;
+inset:5px;
+background:var(--hot);
+border-radius:50%;
+}
+
+.noise{
+position:fixed;
+inset:0;
+background-image:
+radial-gradient(circle at 20% 20%, rgba(255,255,255,.8) 1px, transparent 1px),
+radial-gradient(circle at 70% 40%, rgba(255,255,255,.4) 1px, transparent 1px);
+background-size:40px 40px;
+opacity:.18;
+pointer-events:none;
+z-index:1;
+}
+
+.floating-paws{
+position:fixed;
+inset:0;
+pointer-events:none;
+z-index:0;
+overflow:hidden;
+}
+
+.paw{
+position:absolute;
+font-size:28px;
+opacity:.08;
+animation:float linear infinite;
+}
+
+@keyframes float{
+from{
+transform:translateY(110vh) rotate(0deg);
+}
+to{
+transform:translateY(-120vh) rotate(360deg);
+}
+}
+
+.hero{
+min-height:100vh;
+position:relative;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:60px 20px;
+overflow:hidden;
+}
+
+.blob{
+position:absolute;
+border-radius:50%;
+filter:blur(60px);
+opacity:.45;
+animation:blobMove 10s ease-in-out infinite alternate;
+}
+
+.blob1{
+width:500px;
+height:500px;
+background:#ff9fd0;
+top:-120px;
+left:-80px;
+}
+
+.blob2{
+width:350px;
+height:350px;
+background:#ffe17f;
+right:-80px;
+bottom:-80px;
+animation-duration:14s;
+}
+
+@keyframes blobMove{
+from{
+transform:translate(0,0) scale(1);
+}
+to{
+transform:translate(40px,-50px) scale(1.15);
+}
+}
+
+.hero-wrap{
+position:relative;
+z-index:3;
+max-width:1200px;
+width:100%;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:50px;
+align-items:center;
+}
+
+.left{
+position:relative;
+}
+
+.tag{
+display:inline-block;
+padding:10px 18px;
+background:white;
+border:2px solid var(--text);
+font-weight:900;
+transform:rotate(-3deg);
+box-shadow:8px 8px 0 var(--text);
+margin-bottom:25px;
+}
+
+h1{
+font-size:clamp(4rem,10vw,8rem);
+line-height:.9;
+font-weight:900;
+text-transform:uppercase;
+letter-spacing:-5px;
+position:relative;
+}
+
+h1 span{
+color:var(--hot);
+display:block;
+transform:translateX(30px);
+}
+
+.desc{
+margin-top:25px;
+font-size:1.15rem;
+max-width:500px;
+line-height:1.6;
+font-weight:700;
+}
+
+.ca-box{
+margin-top:35px;
+background:white;
+border:3px solid var(--text);
+padding:18px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+box-shadow:12px 12px 0 var(--text);
+transform:rotate(-1deg);
+}
+
+.ca{
+overflow:hidden;
+text-overflow:ellipsis;
+white-space:nowrap;
+font-weight:900;
+}
+
+.copy{
+border:none;
+background:var(--hot);
+color:white;
+padding:12px 20px;
+font-weight:900;
+cursor:pointer;
+transition:.2s;
+}
+
+.copy:hover{
+transform:translateY(-3px) rotate(-3deg);
+}
+
+.buttons{
+display:flex;
+gap:18px;
+margin-top:30px;
+flex-wrap:wrap;
+}
+
+.buy{
+padding:18px 28px;
+background:var(--text);
+color:white;
+text-decoration:none;
+font-weight:900;
+font-size:1rem;
+transform:rotate(-2deg);
+transition:.2s;
+box-shadow:8px 8px 0 var(--hot);
+}
+
+.buy:hover{
+transform:rotate(2deg) scale(1.04);
+}
+
+.socials{
+display:flex;
+gap:15px;
+margin-top:30px;
+}
+
+.socials a{
+text-decoration:none;
+font-weight:900;
+color:var(--text);
+background:white;
+padding:10px 16px;
+border:2px solid var(--text);
+transition:.2s;
+}
+
+.socials a:hover{
+background:var(--yellow);
+transform:translateY(-5px);
+}
+
+.right{
+position:relative;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.cat-wrap{
+position:relative;
+width:480px;
+height:480px;
+}
+
+.cat{
+position:absolute;
+inset:0;
+background:linear-gradient(145deg,#fff,#ffd8ea);
+border:6px solid var(--text);
+border-radius:40px;
+transform:rotate(-4deg);
+box-shadow:20px 20px 0 var(--text);
+overflow:hidden;
+}
+
+.cat-face{
+position:absolute;
+inset:0;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:220px;
+animation:bounce 3s ease-in-out infinite;
+}
+
+@keyframes bounce{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(-12px);
+}
+}
+
+.sticker{
+position:absolute;
+padding:10px 14px;
+font-weight:900;
+background:var(--yellow);
+border:3px solid var(--text);
+box-shadow:6px 6px 0 var(--text);
+}
+
+.s1{
+top:20px;
+right:-10px;
+transform:rotate(10deg);
+}
+
+.s2{
+bottom:30px;
+left:-20px;
+background:#b5ff7c;
+transform:rotate(-12deg);
+}
+
+section{
+padding:120px 20px;
+position:relative;
+z-index:2;
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+}
+
+.title{
+font-size:clamp(2rem,6vw,5rem);
+font-weight:900;
+margin-bottom:50px;
+text-transform:uppercase;
+line-height:.9;
+}
+
+.utility-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:25px;
+}
+
+.card{
+background:white;
+padding:35px;
+border:3px solid var(--text);
+position:relative;
+overflow:hidden;
+transition:.25s;
+}
+
+.card::before{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(135deg,rgba(255,79,163,.15),transparent);
+opacity:0;
+transition:.25s;
+}
+
+.card:hover::before{
+opacity:1;
+}
+
+.card:hover{
+transform:translateY(-10px) rotate(-1deg);
+box-shadow:14px 14px 0 var(--text);
+}
+
+.card h3{
+font-size:1.6rem;
+margin-bottom:15px;
+}
+
+.card p{
+line-height:1.7;
+font-weight:700;
+}
+
+.tokenomics{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.token{
+background:var(--text);
+color:white;
+padding:30px;
+position:relative;
+overflow:hidden;
+}
+
+.token::after{
+content:"🐾";
+position:absolute;
+font-size:80px;
+right:-10px;
+bottom:-20px;
+opacity:.08;
+}
+
+.token h4{
+font-size:.9rem;
+letter-spacing:2px;
+margin-bottom:15px;
+}
+
+.token span{
+font-size:2rem;
+font-weight:900;
+}
+
+.roadmap{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.phase{
+background:var(--cream);
+padding:35px;
+border-left:8px solid var(--hot);
+transform:skewY(-2deg);
+transition:.25s;
+}
+
+.phase:hover{
+transform:skewY(2deg) translateY(-8px);
+}
+
+.phase h3{
+font-size:2rem;
+margin-bottom:15px;
+}
+
+.phase p{
+font-weight:700;
+line-height:1.7;
+}
+
+.footer{
+padding:80px 20px;
+text-align:center;
+background:var(--text);
+color:white;
+position:relative;
+overflow:hidden;
+}
+
+.footer h2{
+font-size:4rem;
+margin-bottom:15px;
+text-transform:uppercase;
+}
+
+.footer p{
+max-width:700px;
+margin:auto;
+line-height:1.8;
+opacity:.8;
+font-weight:700;
+}
+
+.footer .mini{
+margin-top:30px;
+opacity:.45;
+font-size:.9rem;
+}
+
+.sparkles{
+position:absolute;
+inset:0;
+pointer-events:none;
+}
+
+.sparkle{
+position:absolute;
+width:8px;
+height:8px;
+background:white;
+transform:rotate(45deg);
+opacity:.6;
+animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+from{
+transform:scale(.4) rotate(45deg);
+opacity:.2;
+}
+to{
+transform:scale(1.5) rotate(45deg);
+opacity:1;
+}
+}
+
+@media(max-width:900px){
+
+.hero-wrap{
+grid-template-columns:1fr;
+}
+
+.right{
+order:-1;
+}
+
+.cat-wrap{
+width:320px;
+height:320px;
+}
+
+.cat-face{
+font-size:150px;
+}
+
+h1 span{
+transform:none;
+}
+
+body{
+cursor:auto;
+}
+
+.cursor{
+display:none;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="cursor"></div>
+<div class="noise"></div>
+
+<div class="floating-paws" id="paws"></div>
+
+<section class="hero">
+
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+
+<div class="hero-wrap">
+
+<div class="left">
+
+<div class="tag">SOLANA'S MOST SPOILED CAT</div>
+
+<h1>
+KITTY
+<span>CAT</span>
+</h1>
+
+<p class="desc">
+A hyperactive internet kitten coin built for chaos posting cat cults and laser pointer fueled moon missions.
+</p>
+
+<div class="ca-box">
+<div class="ca">CA: SOON_TO_BE_DEPLOYED_ON_SOLANA</div>
+<button class="copy" onclick="copyCA()">COPY</button>
+</div>
+
+<div class="buttons">
+<a href="#" class="buy">BUY KITTYCAT</a>
+<a href="#roadmap" class="buy" style="background:#ff267e;box-shadow:8px 8px 0 #1a1a1a;">ROADMAP</a>
+</div>
+
+<div class="socials">
+<a href="#">X</a>
+<a href="#">TELEGRAM</a>
+<a href="#">DEX</a>
+</div>
+
+</div>
+
+<div class="right">
+
+<div class="cat-wrap">
+
+<div class="cat">
+<div class="cat-face">🐱</div>
+</div>
+
+<div class="sticker s1">100% MEOW</div>
+<div class="sticker s2">LASER MODE</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="title">
+CAT<br>
+UTILITY
+</h2>
+
+<div class="utility-grid">
+
+<div class="card">
+<h3>Meme Raids</h3>
+<p>
+KittyCat weaponizes cat reaction images and terminally online meme energy into coordinated timeline invasions.
+</p>
+</div>
+
+<div class="card">
+<h3>Catnip Economy</h3>
+<p>
+Every holder becomes part of the digital scratching post economy powered entirely by internet attention.
+</p>
+</div>
+
+<div class="card">
+<h3>Collectible Identity</h3>
+<p>
+Designed like a toy brand mixed with crypto degeneracy and chaotic sticker pack culture.
+</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="title">
+TOKEN<br>
+OMICS
+</h2>
+
+<div class="tokenomics">
+
+<div class="token">
+<h4>SUPPLY</h4>
+<span>1B</span>
+</div>
+
+<div class="token">
+<h4>LIQUIDITY</h4>
+<span>BURNED</span>
+</div>
+
+<div class="token">
+<h4>TAXES</h4>
+<span>0/0</span>
+</div>
+
+<div class="token">
+<h4>COMMUNITY</h4>
+<span>100%</span>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="roadmap">
+
+<div class="container">
+
+<h2 class="title">
+ROAD<br>
+MAP
+</h2>
+
+<div class="roadmap">
+
+<div class="phase">
+<h3>PHASE 01</h3>
+<p>
+Deploy cat. Spam timeline. Gather internet strays.
+</p>
+</div>
+
+<div class="phase">
+<h3>PHASE 02</h3>
+<p>
+Meme domination. Sticker packs. Kitty raids enter maximum velocity.
+</p>
+</div>
+
+<div class="phase">
+<h3>PHASE 03</h3>
+<p>
+Cat kingdom expansion. Every timeline becomes KittyCat territory.
+</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<footer class="footer">
+
+<div class="sparkles" id="sparkles"></div>
+
+<h2>KittyCat</h2>
+
+<p>
+KittyCat is a meme coin with no promises no guarantees and absolutely no respect for your sleeping schedule.
+</p>
+
+<div class="mini">
+MEOWING ON SOLANA SINCE 2026
+</div>
+
+</footer>
+
+<script>
+
+const cursor=document.querySelector(".cursor");
+
+document.addEventListener("mousemove",e=>{
+cursor.style.left=e.clientX+"px";
+cursor.style.top=e.clientY+"px";
+});
+
+function copyCA(){
+navigator.clipboard.writeText("SOON_TO_BE_DEPLOYED_ON_SOLANA");
+
+const btn=document.querySelector(".copy");
+btn.innerText="COPIED";
+
+setTimeout(()=>{
+btn.innerText="COPY";
+},1500);
+}
+
+const paws=document.getElementById("paws");
+
+for(let i=0;i<30;i++){
+
+const paw=document.createElement("div");
+
+paw.classList.add("paw");
+
+paw.innerHTML="🐾";
+
+paw.style.left=Math.random()*100+"vw";
+
+paw.style.animationDuration=(8+Math.random()*12)+"s";
+
+paw.style.fontSize=(20+Math.random()*30)+"px";
+
+paw.style.animationDelay=Math.random()*5+"s";
+
+paws.appendChild(paw);
+
+}
+
+const sparkles=document.getElementById("sparkles");
+
+for(let i=0;i<40;i++){
+
+const s=document.createElement("div");
+
+s.classList.add("sparkle");
+
+s.style.left=Math.random()*100+"%";
+
+s.style.top=Math.random()*100+"%";
+
+s.style.animationDelay=Math.random()*2+"s";
+
+sparkles.appendChild(s);
+
+}
+
+window.addEventListener("scroll",()=>{
+
+document.querySelectorAll(".card,.phase,.token").forEach(el=>{
+
+const rect=el.getBoundingClientRect();
+
+if(rect.top<window.innerHeight-100){
+
+el.style.opacity="1";
+el.style.transform="translateY(0)";
+
+}
+
+});
+
+});
+
+document.querySelectorAll(".card,.phase,.token").forEach(el=>{
+
+el.style.opacity="0";
+
+el.style.transform="translateY(40px)";
+
+el.style.transition=".7s ease";
+
+});
+
+</script>
+
+</body>
+</html>
